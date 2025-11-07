@@ -13,11 +13,6 @@ __pycache__/
 dist/
 build/
 
-# Data and models
-data/raw/
-data/processed/
-models/checkpoints/
-
 # IDE
 .vscode/
 .idea/

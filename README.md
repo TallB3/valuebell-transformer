@@ -20,9 +20,17 @@ echo "YOUTUBE_API_KEY=your_key" > .env
 ```python
 from src.data.transcript_processor import TranscriptEmbedder
 
-# Embed transcript
-embedder = TranscriptEmbedder()
-embedding = embedder.embed_transcript("Your transcript...")
+# Initialize embedder with Hebrew-specific model (768-dimensional)
+embedder = TranscriptEmbedder()  # Uses AlephBERT by default
+
+# Embed transcript with semantic chunking
+# Preserves speaker headers: [HH:MM:SS] speaker_N:
+embeddings = embedder.embed_transcript(
+    transcript_text,
+    chunk_size=400,        # Target words per chunk
+    overlap_segments=4     # Speaker segments to overlap
+)
+# embeddings.shape: (num_chunks, 768)
 
 # Train model (coming soon)
 # from src.models.transformer import ViewsPredictor
@@ -30,9 +38,56 @@ embedding = embedder.embed_transcript("Your transcript...")
 # model.train(data)
 ```
 
+## Data Format
+
+### Input: Transcript Structure
+Transcripts follow this format with speaker headers:
+```
+[00:00:00] speaker_0:
+שלום מאזינות ומאזינים יקרים.
+
+[00:00:04] speaker_1:
+אהלן.
+
+[00:00:05] speaker_0:
+יענקי הוא יזם ומנכ"ל של חברת קורה...
+```
+See `data/raw/test-transcript.txt` for a full example (222 segments).
+
+### Output: View Time-Series
+Model predicts 60-day view counts in this format:
+```json
+{
+  "episode_id": "example_episode_001",
+  "days": [1, 2, 3, ..., 60],
+  "views": [1142, 791, 704, ...]
+}
+```
+See `data/raw/example_views_timeseries.json` for a complete example showing typical decay pattern (initial spike → long tail).
+
 ## Tech Stack
 
-PyTorch • sentence-transformers • pandas • YouTube API v3
+**Core**: PyTorch • sentence-transformers (AlephBERT) • pandas • numpy • scikit-learn
+
+**Data**: YouTube Data API v3 • ElevenLabs transcripts
+
+**Features**: Hebrew-specific embeddings • Semantic chunking • Conversational structure preservation
+
+## Project Status
+
+**Completed**:
+- ✅ Hebrew transcript embedding pipeline (AlephBERT, 768-dim)
+- ✅ Semantic chunking with speaker header preservation
+- ✅ Comprehensive test suite
+
+**In Progress**:
+- ⏳ YouTube API data collector for view time-series
+- ⏳ Model architecture design (pending prediction approach decision)
+
+**Upcoming**:
+- 📋 PyTorch dataset class
+- 📋 Transformer model implementation
+- 📋 Training pipeline
 
 ---
 *Built for Valuebell podcast production*
