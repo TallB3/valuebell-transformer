@@ -1,0 +1,5 @@
+so as you indeed know, we generate a transcript for every episode we produce. we can also use the youtube api to collect daily views on episodes. let's say we collect view data on episode up to their 60th day in the air. so that would be a sequece/time-series of length 1-60. i want to be able to predict those views based on the transcript. we can also add in some metadata that we naturally collect: related show, host identiy, guest identity, video vs audio, publish date, show subscribers, etc. but the main focus of the data should be the episode transcript. i want to embedd transcripts, turn them into a high dimensional vector. then i want to pass them through a transformer to exctract features (somehow also adding the matadata into this i guess) to eventually predict sequences of views for up to 60 days on air.
+
+i didnt do something like this solo in uni. i need your help setting everything up and, writing the code, doing the research, etc. at the same time i want it to be a learning experice for me. i want to write some of the code myself! with your guidence ofc.
+
+yalla. how do we start approching this?
